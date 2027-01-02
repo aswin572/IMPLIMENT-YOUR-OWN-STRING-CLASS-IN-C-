@@ -253,6 +253,90 @@ strcat(s2,s1)
  //      {
 
  //      }*/
+String &strncat(String &des, const String &src, const size_t n){
+        if(!n || !src)
+                return des;
+        String tmp = des;
+        delete []des.s;
+        int len = des.len + (n > src.len ? src.len : n);
+        des.s = new char[des.len + 1];
+        strcpy(des, tmp);
+        des.len = len;
+        int i;
+        for(i = 0; i < n && src.s[i]; i++)
+                des.s[i + tmp.len] = src.s[i];
+        des.s[i + tmp.len] = '\n';
+        return des;
+}
+
+String &strrev(String &str){
+        if(!str)
+                return str;
+        for(int i = 0, j = str.len - 1; i < j; i++, j--)
+                swap(str.s[i], str.s[j]);
+        return str;
+}
+
+String &strupr(String &str){
+        if(!str)
+                return str;
+        for(int i = 0; i < str.len; i++){
+                if(str.s[i] >='a' && str.s[i] <= 'z')
+                        str.s[i] -= 32;
+        }
+        return str;
+}
+
+String &strlwr(String &str){
+        if(!str)
+                return str;
+        for(int i = 0; i < str.len; i++)
+                if(str.s[i] >= 'A' && str.s[i] <= 'Z')
+                        str.s[i] += 32;
+        return str;
+}
+
+long int strchr(const String &str, const char ch){
+        if(!str)
+                return -1;
+        if(!ch)
+                return str.len;
+        int i;
+        for(int i = 0; i < str.len; i++)
+                if(str.s[i] == ch)
+                        return i;
+        return -1;
+}
+
+long int strrchr(const String &str, const char ch){
+        if(!str)
+                return -1;
+        if(!ch)
+                return str.len;
+        int i;
+        for(int i = str.len - 1; i >= 0; i--)
+                if(str.s[i] == ch)
+                        return i;
+        return -1;
+
+}
+
+long int strstr(const String &str, const char *s){
+        if(!str || !s)
+                return -1;
+        int i;
+        for(i = 0; i <= str.len; i++){
+                int j = 0;
+                int k = i;
+                while(str.s[k] == s[j] && s[j]){
+                        j++;
+                        k++;
+                }
+                if(!s[j])
+                        return i;
+        }
+        return -1;
+}
 
  istream&operator>>(istream&in,String&obj)
  {
@@ -281,12 +365,30 @@ strcat(s2,s1)
  }
 
 
+int main(){
+        String s1("HELLO"), s2("hi"), s3, s4;
+//      s3 = s1 + s2;
+//      cout << s3 << endl;
+        //cin >> s3 >> s4;
+//      cout << s3 << endl << s4 << endl;
+//      cout << (s1 == s4) << endl;
+//      cout << (s1 != s3) << endl; 
+//      cout << (s3 > s4) << endl;
+//      cout << (s3 < s4) << endl;
+//      cout << (s3 >= s4) << endl;
+//      cout << (s3 <= s4) << endl;
+//      string s5, s6;
+//      cout << s5 + s6;
+//      cout << strcpy(s1 , s2);
+//      cout << strrev(s1) << endl;
+//      cout << s1 << endl;
+//      cout << strupr(s1) << endl;
+//      cout << strcat(s1, s2) << endl;
+//      cout << strlen(s1) << endl;
+//      cout << strlen(s2) << endl;
+//      cout << strlwr(s1) << endl;
+//      cout << strrchr(s1, 'L') << endl;
+        cout << strstr(s1, "ELLO") << endl;
 
- int main()
- {
-         String s1("abcka"),s2(s1),s3,s4,s5("abci");
-        cout<< strcat(s1,s5);
-
-        }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      290,2-9       Bot
+}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            290,2-9       Bot
 
